@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      spacing="12"
+      fx:controller="com.educore.controller.StudentProfileController">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <HBox fx:id="selectorBox" spacing="10" alignment="CENTER_LEFT">
+        <Label text="Student:"/>
+        <ComboBox fx:id="studentBox" prefWidth="320" promptText="Select student"/>
+        <TextField fx:id="searchField" prefWidth="240" promptText="Search by name or ID"/>
+    </HBox>
+
+    <VBox spacing="4" style="-fx-background-color: #ecf0f1; -fx-background-radius: 6;">
+        <padding>
+            <Insets top="12" right="14" bottom="12" left="14"/>
+        </padding>
+        <Label fx:id="nameLabel" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+        <Label fx:id="detailsLabel"/>
+        <HBox spacing="30">
+            <Label fx:id="averageLabel" style="-fx-font-weight: bold;"/>
+            <Label fx:id="attendanceLabel" style="-fx-font-weight: bold;"/>
+        </HBox>
+    </VBox>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+
+        <Tab text="Grades">
+            <TableView fx:id="gradeTable">
+                <columns>
+                    <TableColumn fx:id="gradeExamColumn" text="Exam"/>
+                    <TableColumn fx:id="gradeSubjectColumn" text="Subject"/>
+                    <TableColumn fx:id="gradeScoreColumn" text="Score"/>
+                    <TableColumn fx:id="gradeMaxColumn" text="Max"/>
+                    <TableColumn fx:id="gradePercentColumn" text="Percent"/>
+                </columns>
+            </TableView>
+        </Tab>
+
+        <Tab text="Attendance">
+            <TableView fx:id="attendanceTable">
+                <columns>
+                    <TableColumn fx:id="attDateColumn" text="Date"/>
+                    <TableColumn fx:id="attStatusColumn" text="Status"/>
+                </columns>
+            </TableView>
+        </Tab>
+
+        <Tab text="Homework">
+            <TableView fx:id="homeworkTable">
+                <columns>
+                    <TableColumn fx:id="hwSubjectColumn" text="Subject"/>
+                    <TableColumn fx:id="hwTitleColumn" text="Title"/>
+                    <TableColumn fx:id="hwDueColumn" text="Due date"/>
+                    <TableColumn fx:id="hwDescriptionColumn" text="Description"/>
+                </columns>
+            </TableView>
+        </Tab>
+
+        <Tab text="Schedule">
+            <TableView fx:id="scheduleTable">
+                <columns>
+                    <TableColumn fx:id="schDayColumn" text="Day"/>
+                    <TableColumn fx:id="schStartColumn" text="Start"/>
+                    <TableColumn fx:id="schEndColumn" text="End"/>
+                    <TableColumn fx:id="schSubjectColumn" text="Subject"/>
+                </columns>
+            </TableView>
+        </Tab>
+
+        <Tab text="Gate log">
+            <TableView fx:id="gateTable">
+                <columns>
+                    <TableColumn fx:id="gateTimeColumn" text="Time"/>
+                    <TableColumn fx:id="gateTypeColumn" text="Type"/>
+                </columns>
+            </TableView>
+        </Tab>
+
+        <Tab text="Charts">
+            <ScrollPane fitToWidth="true">
+                <VBox fx:id="chartsBox" spacing="16"/>
+            </ScrollPane>
+        </Tab>
+    </TabPane>
+</VBox>

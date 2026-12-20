@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      spacing="12"
+      fx:controller="com.educore.controller.MyScheduleController">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="My Schedule" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+    <TableView fx:id="scheduleTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="dayColumn" text="Day"/>
+            <TableColumn fx:id="startColumn" text="Start"/>
+            <TableColumn fx:id="endColumn" text="End"/>
+            <TableColumn fx:id="classColumn" text="Class"/>
+            <TableColumn fx:id="subjectColumn" text="Subject"/>
+            <TableColumn fx:id="teacherColumn" text="Teacher"/>
+        </columns>
+    </TableView>
+</VBox>

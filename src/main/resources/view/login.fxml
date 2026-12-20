@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+
+<StackPane fx:id="loginRoot"
+           xmlns="http://javafx.com/javafx/25"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.educore.controller.LoginController"
+           style="-fx-background-color: linear-gradient(to bottom right, #0a2463, #0d47b8);"
+           prefWidth="1280" prefHeight="720"
+           minWidth="0" minHeight="0">
+
+    <!-- Design canvas: same size as the design image (1672 x 941) -->
+    <Pane fx:id="designPane"
+          prefWidth="1672" prefHeight="941"
+          minWidth="1672" minHeight="941"
+          maxWidth="1672" maxHeight="941">
+
+        <ImageView fitWidth="1672" fitHeight="941" preserveRatio="false">
+            <image>
+                <Image url="@../images/login_bg.jpg"/>
+            </image>
+        </ImageView>
+
+        <!-- Username box -->
+        <TextField fx:id="usernameField" promptText="Username"
+                   layoutX="1019" layoutY="476" prefWidth="528" prefHeight="66"
+                   style="-fx-background-color: transparent; -fx-background-insets: 0; -fx-text-fill: #1d2b45; -fx-prompt-text-fill: #9aa7bd; -fx-font-size: 26px; -fx-padding: 0 30 0 90; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;"/>
+
+        <!-- Password box (hidden version and visible version) -->
+        <PasswordField fx:id="passwordField" promptText="Password"
+                       layoutX="1019" layoutY="578" prefWidth="528" prefHeight="66"
+                       style="-fx-background-color: transparent; -fx-background-insets: 0; -fx-text-fill: #1d2b45; -fx-prompt-text-fill: #9aa7bd; -fx-font-size: 26px; -fx-padding: 0 90 0 90; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;"
+                       onAction="#handleLogin"/>
+        <TextField fx:id="passwordVisibleField" promptText="Password" visible="false"
+                   layoutX="1019" layoutY="578" prefWidth="528" prefHeight="66"
+                   style="-fx-background-color: transparent; -fx-background-insets: 0; -fx-text-fill: #1d2b45; -fx-prompt-text-fill: #9aa7bd; -fx-font-size: 26px; -fx-padding: 0 90 0 90; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;"
+                   onAction="#handleLogin"/>
+
+        <!-- Invisible button over the eye icon -->
+        <Button onAction="#togglePassword" focusTraversable="false"
+                layoutX="1478" layoutY="588" prefWidth="56" prefHeight="44"
+                style="-fx-background-color: transparent; -fx-background-insets: 0; -fx-cursor: hand; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;"/>
+
+        <!-- Error message between the password box and the login button -->
+        <Label fx:id="errorLabel" alignment="CENTER"
+               layoutX="1019" layoutY="648" prefWidth="528" prefHeight="36"
+               style="-fx-text-fill: #c02b2b; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+        <!-- Invisible button over the drawn login button -->
+        <Button defaultButton="true" onAction="#handleLogin"
+                layoutX="1019" layoutY="687" prefWidth="528" prefHeight="70"
+                style="-fx-background-color: transparent; -fx-background-insets: 0; -fx-background-radius: 22; -fx-cursor: hand; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;"/>
+    </Pane>
+</StackPane>

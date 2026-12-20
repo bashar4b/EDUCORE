@@ -1,0 +1,59 @@
+.login-root {
+    -fx-background-color: linear-gradient(to bottom right, #0a2463, #0d47b8);
+}
+
+/* Transparent text fields placed over the boxes in the design */
+.design-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-text-fill: #1d2b45;
+    -fx-prompt-text-fill: #9aa7bd;
+    -fx-font-size: 26px;
+    -fx-padding: 0 30 0 90;
+    -fx-border-color: transparent;
+    -fx-border-width: 3;
+    -fx-border-radius: 18;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.design-password-field {
+    -fx-padding: 0 90 0 90;
+}
+
+.design-field:focused {
+    -fx-border-color: #0a6cff;
+}
+
+/* Invisible clickable area over the eye icon */
+.toggle-hit {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* Invisible button over the drawn login button */
+.design-login-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 22;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.design-login-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+}
+
+.design-login-button:pressed {
+    -fx-background-color: rgba(0, 0, 0, 0.18);
+}
+
+.error-label {
+    -fx-text-fill: #c02b2b;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
